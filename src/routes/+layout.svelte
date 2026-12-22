@@ -3,6 +3,7 @@
 	import '#lib/styles/global.css'
 	import type { LayoutProps } from './$types';
 	import SearchBar from "../components/search/SearchBar.svelte";
+	import SideNav from "../components/SideNav.svelte";
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -12,6 +13,7 @@
 </svelte:head>
 
 <SearchBar/>
+<SideNav/>
 
 <div class="app">
 	{@render children()}
