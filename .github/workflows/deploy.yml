@@ -6,7 +6,7 @@ on:
     branches: [main]
 
 env:
-  IMAGE: ghcr.io/naurid/docs-web
+  IMAGE: ghcr.io/naurid/docs-web-v2
 
 jobs:
   build-and-push:
