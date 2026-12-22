@@ -8,7 +8,7 @@
     let searchInput: HTMLInputElement;
     let searchTrigger: HTMLButtonElement;
 
-    const SCROLL_THRESHOLD = 60;
+    const SCROLL_THRESHOLD = 100;
 
     function handleScroll() {
         isCompact = window.scrollY > SCROLL_THRESHOLD;
