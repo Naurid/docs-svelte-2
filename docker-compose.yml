@@ -1,0 +1,31 @@
+services:
+  docs-web:
+    image: ghcr.io/naurid/docs-web-v2:${TAG:-latest}
+    container_name: docs-web-v2
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      # Public origin of this site (adapter-node uses it behind the proxy).
+      ORIGIN: ${ORIGIN:-https://docs.gaborvilics.be}
+      # The CMS API base URL is hardcoded in src/lib/api.ts
+      # (https://gaborvilics.be/api/docs). Uncomment to override at runtime
+      # (must be browser-reachable — the frontend fetches it during CSR too):
+      # PUBLIC_API_BASE: https://gaborvilics.be/api/docs
+      BODY_SIZE_LIMIT: 26214400
+    networks:
+      - traefik_net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.docs-web.rule=Host(`docs.gaborvilics.be`)"
+      - "traefik.http.routers.docs-web.entrypoints=websecure"
+      - "traefik.http.routers.docs-web.tls.certresolver=letsencrypt"
+      - "traefik.http.services.docs-web.loadbalancer.server.port=3000"
+      - "traefik.docker.network=traefik_net"
+
+networks:
+  traefik_net:
+    external: true
