@@ -1,5 +1,5 @@
 services:
-  docs-web:
+  docs-web-v2:
     image: ghcr.io/naurid/docs-web-v2:${TAG:-latest}
     container_name: docs-web-v2
     build:
