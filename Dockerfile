@@ -5,7 +5,7 @@ COPY package*.json ./
 RUN npm ci
 COPY . .
 RUN npm run build
-RUN npm prune --production
+RUN npm prune --omit=dev
 
 # Stage 2: Production (SvelteKit adapter-node)
 FROM node:22-alpine
